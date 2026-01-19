@@ -1,0 +1,203 @@
+﻿@model Projet.Models.Candidat
+@{
+    ViewData["Title"] = "Başvuru Formu";
+}
+
+<style>
+    body {
+        background: linear-gradient(to right, rgba(203,232,255,0.7), rgba(248,221,255,0.9)), url('/img/formulaire.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-container {
+        background: white;
+        padding: 45px;
+        border-radius: 20px;
+        box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 1.2s ease;
+    }
+
+    h2 {
+        color: #005f99;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    label {
+        font-weight: 600;
+        color: #003f66;
+        margin-bottom: 5px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 12px;
+        transition: 0.3s;
+        border: 1px solid #cfe7fa;
+    }
+
+        .form-control:focus {
+            border-color: #0099ff;
+            box-shadow: 0 0 8px rgba(0, 153, 255, 0.4);
+            transform: scale(1.02);
+        }
+
+    .btn-custom {
+        background: #0099ff;
+        border: none;
+        padding: 14px;
+        border-radius: 25px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: white;
+        width: 100%;
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+
+        .btn-custom:hover {
+            background: #007acc;
+            transform: scale(1.05);
+        }
+
+    #file-name {
+        color: #555;
+        font-style: italic;
+    }
+
+</style>
+
+<div class="container" style="max-width:650px; margin-top:60px;">
+    <div class="form-container">
+
+        <h2 class="text-center">@ViewData["Title"]</h2>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-success text-center success-animation">
+                @TempData["Message"]
+            </div>
+        }
+
+        @if (ViewBag.JobNom != null)
+        {
+            <div class="alert alert-info text-center">
+                <strong>Seçilen Pozisyon :</strong> @ViewBag.JobNom
+            </div>
+        }
+
+        <form action="Create" method="post" enctype="multipart/form-data" id="candidatForm">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label for="Nom">Ad</label>
+                <input type="text" name="Nom" id="Nom" class="form-control" value="@(Model?.Nom ?? "")" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="Prenom">Soyad</label>
+                <input type="text" name="Prenom" id="Prenom" class="form-control" value="@(Model?.Prenom ?? "")" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="Email">E-posta</label>
+                <input type="email" name="Email" id="Email" class="form-control" value="@(Model?.Email ?? "")" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="Telephone">Telefon</label>
+                <input type="text" name="Telephone" id="Telephone" class="form-control" value="@(Model?.Telephone ?? "")" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="DateNaissance">Doğum Tarihi</label>
+                <input type="date" name="DateNaissance" id="DateNaissance" class="form-control"
+                       value="@(Model?.DateNaissance.HasValue == true ? Model.DateNaissance.Value.ToString("yyyy-MM-dd") : "")" />
+            </div>
+
+            <!-- CV -->
+            <div class="mb-3">
+                <label>CV (PDF)</label>
+                <div class="d-flex align-items-center">
+                    <input type="file" name="CVFile" id="CVFile" accept=".pdf" class="form-control d-none" onchange="updateFileName()" />
+                    <label for="CVFile" class="btn btn-secondary mb-0">Dosya Seç</label>
+                    <span id="file-name" class="ms-2">Henüz dosya seçilmedi</span>
+                </div>
+            </div>
+
+            <input type="hidden" name="JobId" value="@ViewBag.JobId" />
+
+            <button type="submit" class="btn-custom" id="submitBtn">
+                Başvuruyu Gönder
+            </button>
+
+        </form>
+    </div>
+</div>
+<script>
+    const form = document.getElementById('candidatForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const cvInput = document.getElementById('CVFile');
+
+    // Au début → le bouton est désactivé
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = "0.6";
+
+    // Quand l'utilisateur choisit un fichier
+    function updateFileName() {
+        const fileName = cvInput.files.length > 0 ? cvInput.files[0].name : "Henüz dosya seçilmedi";
+        document.getElementById('file-name').textContent = fileName;
+
+        // Activer le bouton seulement si un PDF est sélectionné
+        if (cvInput.files.length > 0) {
+            submitBtn.disabled = false;
+            submitBtn.style.opacity = "1";
+        } else {
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = "0.6";
+        }
+    }
+
+    // Empêcher l’envoi sans PDF
+    form.addEventListener('submit', function (e) {
+
+        // Vérification PDF obligatoire
+        if (cvInput.files.length === 0) {
+            alert("Lütfen PDF yükleyiniz !");
+            return;
+        }
+
+        e.preventDefault();
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Gönderiliyor…";
+        submitBtn.style.transform = "scale(0.95)";
+
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            submitBtn.textContent = "Başarıyla Gönderildi!";
+            alert('------ Değerli aday, sonucunuzu doğrulayabilmek için lütfen adınızı, soyadınızı ve doğum tarihinizi saklayınız.------');
+            submitBtn.style.background = "#28a745";
+            submitBtn.classList.add("success-animation");
+
+            setTimeout(() => {
+                window.location.href = `/Jobs/Dashboard/@ViewBag.JobId`;
+            }, 2000);
+        })
+        .catch(error => {
+            console.error('Hata:', error);
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Başvuruyu Gönder";
+            submitBtn.style.opacity = "1";
+        });
+    });
+</script>

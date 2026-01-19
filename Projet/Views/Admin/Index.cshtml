@@ -1,0 +1,285 @@
+﻿@model List<Projet.Models.Candidat>
+
+@{
+    ViewData["Title"] = "Yönetici Paneli";
+}
+
+<style>
+    body {
+        background: linear-gradient(to right, rgba(203,222,255,0.7), rgba(248,211,255,0.9)), url('/img/gestion.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        font-family: 'Segoe UI', sans-serif;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ----- STATISTICS BOX ----- */
+    .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        padding: 22px;
+        border-radius: 16px;
+        color: white;
+        text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        transition: transform 0.3s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .stat-card h3 {
+            font-size: 34px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .stat-card p {
+            margin-top: 6px;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+    .stat-blue {
+        background: linear-gradient(135deg, #007bff, #0056b3);
+    }
+
+    .stat-purple {
+        background: linear-gradient(135deg, #6f42c1, #4b2a91);
+    }
+
+    .stat-green {
+        background: linear-gradient(135deg, #28a745, #1e7e34);
+    }
+
+    .stat-red {
+        background: linear-gradient(135deg, #dc3545, #a71d2a);
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 700;
+        color: #004d99;
+        margin-bottom: 25px;
+        font-size: 32px;
+        text-transform: uppercase;
+    }
+
+    .admin-container {
+        background: white;
+        padding: 25px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        max-width: 1250px;
+        margin: auto;
+    }
+
+    .filter-box {
+        margin-bottom: 25px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        align-items: center;
+        padding: 15px;
+        background: #f1f7ff;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    }
+
+        .filter-box label {
+            font-weight: 600;
+            color: #004d99;
+            font-size: 16px;
+        }
+
+        .filter-box select {
+            width: 260px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #c8dfff;
+            background: white;
+            font-size: 15px;
+        }
+
+    .table {
+        margin-top: 20px;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #007bff;
+        color: white;
+        font-size: 15px;
+        text-transform: uppercase;
+    }
+
+    tbody tr:hover {
+        background: #eaf3ff;
+        transform: scale(1.01);
+    }
+
+    .btn-custom {
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    .btn-accept {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-reject {
+        background: #dc3545;
+        color: white;
+    }
+
+    #notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 999;
+        width: 300px;
+    }
+</style>
+
+<h2>Yönetici Paneli</h2>
+
+<!-- 🔹 STATISTIQUES -->
+<div class="stats-container">
+    <div class="stat-card stat-blue">
+        <h3 id="totalCandidat">@Model.Count()</h3>
+        <p>Toplam Aday</p>
+    </div>
+
+    <div class="stat-card stat-purple">
+        <h3>12</h3>
+        <p>Toplam İşler</p>
+    </div>
+
+    <div class="stat-card stat-green">
+        <h3 id="kabulCount">15</h3>
+        <p>Kabul Edilen</p>
+    </div>
+
+    <div class="stat-card stat-red">
+        <h3 id="reddetCount">5</h3>
+        <p>Reddedilen</p>
+    </div>
+</div>
+
+<div class="admin-container">
+
+    <div id="notification"></div>
+
+    <!-- 🔹 FILTRE -->
+    <div class="filter-box">
+        <label for="jobFilter">Pozisyon Filtrele :</label>
+        <select id="jobFilter">
+            <option value="all">Tüm İşler</option>
+            @foreach (var job in Model.Select(c => c.Job).Where(j => j != null).Distinct())
+            {
+                <option value="@job.Nom">@job.Nom</option>
+            }
+        </select>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center">
+            <b>Herhangi bir başvuru bulunamadı.</b>
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Ad</th>
+                    <th>Soyad</th>
+                    <th>E-mail</th>
+                    <th>Telefon</th>
+                    <th>Doğum Tarihi</th>
+                    <th>CV</th>
+                    <th>Başvurulan İş</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr id="row-@c.Id">
+                        <td>@c.Nom</td>
+                        <td>@c.Prenom</td>
+                        <td>@c.Email</td>
+                        <td>@c.Telephone</td>
+                        <td>@(c.DateNaissance?.ToString("dd/MM/yyyy"))</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(c.CVUrl))
+                            {
+                                <a href="@c.CVUrl" target="_blank" class="btn btn-outline-primary btn-sm">PDF Aç</a>
+                            }
+                            else
+                            {
+
+                                <span>CV Yok</span>
+                            }
+                        </td>
+                        <td>@c.Job?.Nom</td>
+                        <td>
+                            <button class="btn btn-custom btn-accept"
+                                    onclick="changerStatutEtSupprimer(@c.Id,'Recruté')">
+                                ✓ Kabul Et
+                            </button>
+                            <button class="btn btn-custom btn-reject"
+                                    onclick="changerStatutEtSupprimer(@c.Id,'Rejeté')">
+                                ✕ Reddet
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<script>
+    document.getElementById('jobFilter').addEventListener('change', function () {
+        const value = this.value;
+        document.querySelectorAll('tbody tr').forEach(row => {
+            const job = row.querySelector('td:nth-child(7)').innerText.trim();
+            row.style.display = (value === "all" || job === value) ? "" : "none";
+        });
+    });
+
+    function changerStatutEtSupprimer(id, statut) {
+        fetch(`/Admin/${statut === 'Recruté' ? 'Recruter' : 'Rejeter'}?id=${id}`)
+            .then(r => {
+                if (!r.ok) throw "error";
+
+                document.getElementById("totalCandidat").innerText--;
+                if (statut === "Recruté")
+                    document.getElementById("kabulCount").innerText++;
+                else
+                    document.getElementById("reddetCount").innerText++;
+
+                const notif = document.getElementById("notification");
+                notif.innerHTML = `<div class="alert alert-success">
+                    Başvuru başarıyla ${statut === "Recruté" ? "KABUL EDİLDİ" : "REDDEDİLDİ"}.
+                </div>`;
+
+                const row = document.getElementById(`row-${id}`);
+                row.style.opacity = "0";
+                setTimeout(() => { row.remove(); notif.innerHTML = ""; }, 1500);
+            })
+            .catch(() => alert("Statü güncellenirken hata oluştu!"));
+    }
+</script>

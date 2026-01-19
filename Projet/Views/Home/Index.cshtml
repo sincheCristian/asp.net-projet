@@ -1,0 +1,169 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<style>
+    body {
+        background: linear-gradient(to right, rgba(203,232,255,0.7), rgba(248,221,255,0.9)), url('/img/background.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        font-family: 'Segoe UI', sans-serif;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .hero {
+        padding-top: 140px;
+        padding-bottom: 100px;
+    }
+
+        .hero h1 {
+            color: #004f8b;
+            font-size: 3rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+    .custom-card {
+        border-radius: 18px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: white;
+        border: none;
+    }
+
+        .custom-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0px 8px 22px rgba(0, 0, 0, 0.12);
+        }
+
+        .custom-card h5 {
+            color: #0066aa;
+        }
+
+    .cta-section {
+        margin-top: 50px;
+    }
+
+    .btn-custom {
+        background: #007bff;
+        border: none;
+        padding: 14px 32px;
+        border-radius: 25px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: 0.3s;
+        color: white;
+    }
+
+        .btn-custom:hover {
+            background: #0056c9;
+            transform: scale(1.05);
+        }
+
+    /* Nouvelle section : Vérification candidature */
+    .check-section {
+        background: white;
+        border-radius: 18px;
+        padding: 40px;
+        margin: 50px auto;
+        max-width: 700px;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.08);
+        text-align: center;
+    }
+    .check-section h4 {
+        color: #004f8b;
+        font-weight: 700;
+    }
+
+    .check-section p {
+        color: #444;
+        font-size: 1.1rem;
+    }
+
+    .btn-check {
+        background: #00b894;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: darkblue;
+        transition: 0.3s;
+    }
+
+    .btn-check:hover {
+        background: #00997c;
+        transform: scale(1.05);
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="text-center hero">
+    <div class="container">
+        <h1 class="fw-bold mb-3">Ekibimize Katılın</h1>
+        <p class="lead mb-4">
+            Geleceği inşa etmemize yardımcı olacak yetenekli bireyler arıyoruz.<br />
+            Heyecan verici kariyer fırsatlarını keşfedin ve yenilikçi ekibimizin bir parçası olun.
+        </p>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center g-4">
+
+            <div class="col-md-4">
+                <div class="card custom-card p-4 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Hızlı Süreç</h5>
+                        <p class="text-muted">Başvurular en kısa sürede değerlendirilir</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card custom-card p-4 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Harika Ekip</h5>
+                        <p class="text-muted">Çeşitli ülkelerden profesyonellerle çalışma fırsatı</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card custom-card p-4 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="fw-bold">En İyi Yan Haklar</h5>
+                        <p class="text-muted">Rekabetçi maaş ve kapsamlı avantajlar</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="text-center py-5 cta-section">
+    <div class="container">
+        <h4 class="mb-3 fw-bold" style="color:#004f8b;">Bir sonraki adımı atmaya hazır mısınız?</h4>
+        <a href="@Url.Action("Dashboard", "Jobs")" class="btn btn-custom">Şimdi Başvur</a>
+    </div>
+</section>
+
+<!-- ❗ Nouvelle section : Vérification de candidature -->
+<div class="check-section">
+    <h4>Başvurunuzu Zaten Gönderdiniz mi?</h4>
+    <p>
+        Eğer daha önce başvurduysanız, başvurunuzun durumunu kolayca kontrol edebilirsiniz.<br />
+        Aşağıdaki butona tıklayarak doğrulama sayfasına gidin.
+    </p>
+
+    <a href="@Url.Action("Check", "Home")" >
+        Başvuru Durumunu Kontrol Et
+    </a>
+</div>

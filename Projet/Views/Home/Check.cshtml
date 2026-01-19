@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Başvuru Durumu Kontrolü";
+}
+
+<style>
+    body {
+        background: linear-gradient(to right, rgba(203,222,255,0.7), rgba(248,211,255,0.9)), url('/img/gestion.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        font-family: 'Segoe UI', sans-serif;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .check-container {
+        max-width: 520px;
+        margin: 70px auto;
+        background: white;
+        border-radius: 18px;
+        padding: 40px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        animation: fadeIn 0.7s ease;
+    }
+
+    h2 {
+        text-align: center;
+        color: #004f8b;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: 600;
+        color: #003f6b;
+    }
+</style>
+
+<div class="check-container">
+    <h2>Başvuru Durumu Kontrol Et</h2>
+    <form method="post" action="/Home/Check">
+        <div class="mb-3">
+            <label for="Nom">Ad</label>
+            <input type="text" class="form-control" id="Nom" name="Nom" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="Prenom">Soyad</label>
+            <input type="text" class="form-control" id="Prenom" name="Prenom" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="DateNaissance">Doğum Tarihi</label>
+            <input type="date" class="form-control" id="DateNaissance" name="DateNaissance" required />
+            
+        </div>
+
+        <button type="submit" class="btn btn-info w-100 py-2 text-white fw-bold">
+            Durumu Görüntüle
+        </button>
+
+    </form>
+    @if (TempData["Result"] != null)
+    {
+        <div class="alert alert-light text-center" style="font-size:1.1rem;">
+            @Html.Raw(TempData["Result"])
+        </div>
+    }
+</div>

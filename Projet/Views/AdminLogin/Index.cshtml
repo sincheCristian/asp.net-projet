@@ -1,0 +1,103 @@
+﻿@{
+    ViewData["Title"] = "Admin Girişi";
+}
+
+<style>
+    .login-card {
+        background: #ffffffee;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0px 0px 20px rgba(0,0,0,0.1);
+        transition: 0.3s ease;
+    }
+
+        .login-card:hover {
+            box-shadow: 0px 0px 30px rgba(0,0,0,0.15);
+        }
+
+    body {
+        background: linear-gradient( to right, rgba(203,232,255,0.7), rgba(248,221,255,0.9) ), url('/img/securite.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .captcha-box {
+        background: #f3f3f3;
+        padding: 10px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .captcha-text {
+        font-size: 20px;
+        font-weight: bold;
+        letter-spacing: 3px;
+        user-select: none;
+    }
+</style>
+
+<div style="max-width:400px; margin:auto; margin-top:100px;">
+    <div class="login-card">
+        <h2 class="text-center" style="margin-bottom:20px;">🔐 Admin Girişi</h2>
+
+        <p class="text-center text-muted">
+            Yönetici paneline erişmek için lütfen şifrenizi giriniz.
+        </p>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-danger text-center">@ViewBag.Message</div>
+        }
+
+        <form method="post">
+
+            <div class="mb-3">
+                <label>Yönetici Şifresi</label>
+                <input type="password" name="password" class="form-control" required />
+            </div>
+
+            <!-- CAPTCHA SIMPLE SANS CHANGER LE BACKEND -->
+            <div class="mb-3">
+                <label>Doğrulama (Captcha)</label>
+
+                <div class="captcha-box">
+                    <span id="captcha" class="captcha-text"></span>
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="generateCaptcha()">↻</button>
+                </div>
+
+                <input type="text" id="captchaInput" class="form-control mt-2" placeholder="Kodu giriniz" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function generateCaptcha() {
+        var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        var code = "";
+        for (var i = 0; i < 5; i++) {
+            code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        document.getElementById("captcha").textContent = code;
+    }
+
+    generateCaptcha(); // Load on start
+
+    // Simple captcha check before submit
+    document.querySelector("form").addEventListener("submit", function (e) {
+        var expected = document.getElementById("captcha").textContent.trim();
+        var entered = document.getElementById("captchaInput").value.trim();
+
+        if (expected !== entered) {
+            e.preventDefault();
+            alert("Captcha yanlış! Lütfen tekrar deneyiniz.");
+            generateCaptcha();
+        }
+    });
+</script>

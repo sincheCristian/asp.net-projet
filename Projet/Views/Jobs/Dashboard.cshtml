@@ -1,0 +1,104 @@
+﻿@model IEnumerable<Projet.Models.Job>
+
+@{
+    ViewData["Title"] = "İşler Panosu";
+}
+
+<style>
+    body {
+        background: linear-gradient(to right, rgba(203,222,255,0.7), rgba(248,211,255,0.9)), url('/img/gestion.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        font-family: 'Segoe UI', sans-serif;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    h2 {
+        color: #004f8b;
+        margin-top: 40px;
+        font-size: 2.4rem;
+        text-align: center;
+        font-weight: 700;
+    }
+
+    h5 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    p.section-desc {
+        text-align: center;
+        color: #555;
+        margin-bottom: 40px;
+        font-size: 1.1rem;
+    }
+
+    .job-card {
+        border-radius: 18px;
+        padding: 25px;
+        transition: 0.3s ease;
+        background: white;
+        border: none;
+        cursor: pointer;
+    }
+
+        .job-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .job-card h4 {
+            color: #0066aa;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .job-card p {
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .job-card strong {
+            color: #003d66;
+        }
+
+    .btn-apply {
+        background: #007bff;
+        border: none;
+        padding: 12px 25px;
+        margin-top: 10px;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .btn-apply:hover {
+            background: #005ec9;
+            transform: scale(1.05);
+        }
+</style>
+
+<h2>Mevcut Pozisyonlar</h2>
+<h5>Ekibimize katılmak için heyecan verici fırsatları keşfedin!</h5>
+<p class="section-desc">İşte şu anda açık olan pozisyonlar:</p>
+
+<div class="container">
+    <div class="row justify-content-center g-4">
+        @foreach (var job in Model)
+        {
+            <div class="col-md-4">
+                <div class="card job-card shadow-sm">
+                    <h4>@job.Nom</h4>
+                    <p>@job.Description</p>
+                    <p><strong>Gerekli Yetenekler:</strong> @job.Competences</p>
+
+                    <a href="/Candidats/Create?jobId=@job.Id" class="btn btn-apply">Başvur</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
